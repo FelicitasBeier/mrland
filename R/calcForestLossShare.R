@@ -39,5 +39,6 @@ calcForestLossShare <- function(src = "Curtis", period = 2015:2024) {
               weight = forestArea,
               unit = "1",
               description = paste0("Share of forest area lost per year by driver (", src, ")"),
-              isocountries = FALSE))
+              isocountries = FALSE,
+              aggregationArguments = list(zeroWeight = "fix")))
 }
