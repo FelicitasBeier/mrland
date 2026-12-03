@@ -34,5 +34,6 @@ calcForestDisturbances <- function() {
               unit = "1",
               description = paste("Area affected by forest disturbances including insects, diseases,",
                                   "severe weather events and other causes"),
-              isocountries = FALSE))
+              isocountries = FALSE,
+              aggregationArguments = list(zeroWeight = "fix")))
 }

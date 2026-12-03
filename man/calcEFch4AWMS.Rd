@@ -10,7 +10,9 @@ calcEFch4AWMS()
 List of magpie objects with results on country level, weight on country level, unit and description.
 }
 \description{
-emission factors for methane from animal waste management, depending on manure managed in confinements. The emission factors were calculated based on FAOSTAT estimates due to lack of all necessary parameters in the IPCC Guidelines
+emission factors for methane from animal waste management, depending on manure managed
+in confinements. The emission factors were calculated based on FAOSTAT estimates due to lack of all
+necessary parameters in the IPCC Guidelines
 }
 \examples{
 

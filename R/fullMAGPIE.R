@@ -22,6 +22,8 @@ fullMAGPIE <- function(rev = numeric_version("0.1"), dev = "") {
 
   magYears <- findset("time")
   magYearsPast <- c(findset("past"), "y2015")
+  # food and material demand also for 2020, so MAgPIE can optionally calibrate to it
+  magYearsPastDemand <- unique(c(magYearsPast, "y2020"))
   shortYears <- findset("t_all")
 
   # Standard statistics to be calculated when set
@@ -132,7 +134,7 @@ fullMAGPIE <- function(rev = numeric_version("0.1"), dev = "") {
              outputStatistics = stats, file = "f15_intake_pc_observed_iso.cs3")
   calcOutput("FoodSupplyPast", per_capita = TRUE, products = NULL, product_aggr = FALSE,
              populationweight = "PopulationPast", attributes = "kcal", aggregate = FALSE,
-             years = magYearsPast, round = 1, outputStatistics = stats, file = "f15_kcal_pc_iso.csv")
+             years = magYearsPastDemand, round = 1, outputStatistics = stats, file = "f15_kcal_pc_iso.csv")
   calcOutput("Household_balanceflow",    years = magYears, round = 4,
              outputStatistics = stats, file = "f15_household_balanceflow.cs3")
   calcOutput("NutritionAttributes",      years = magYears, round = 4,
@@ -397,6 +399,14 @@ fullMAGPIE <- function(rev = numeric_version("0.1"), dev = "") {
   # 59 som
   calcOutput("SOMexogenous", years = magYears, round = 4, outputStatistics = stats, file = "f59_som_exogenous.cs3")
   calcOutput("SoilStockChangeFactors", round = 2, outputStatistics = stats, file = "f59_ch5_F_LU_2019reg.cs3")
+  calcOutput("SoilStockChangeFactors", factor = "tillage", round = 3, aggregate = FALSE, outputStatistics = stats,
+             file = "f59_ch5_F_MG_2019.cs3")
+  calcOutput("SoilStockChangeFactors", factor = "input", round = 3, aggregate = FALSE, outputStatistics = stats,
+             file = "f59_ch5_F_I_2019.cs3")
+  calcOutput("SoilStockChangeFactors", factor = "fallow", round = 4, aggregate = FALSE, outputStatistics = stats,
+             file = "f59_ch5_F_LU_2019_fallow.csv")
+  calcOutput("SoilStockChangeFactors", factor = "irrigation", round = 2, aggregate = FALSE, outputStatistics = stats,
+             file = "f59_trost_F_IRR.cs3")
 
   # 60 bioenergy
   calcOutput("1stBioDem", years = magYears, round = 3, outputStatistics = stats, file = "f60_1stgen_bioenergy_dem.cs3")
@@ -408,7 +418,7 @@ fullMAGPIE <- function(rev = numeric_version("0.1"), dev = "") {
              years = magYears, round = 3, outputStatistics = stats, file = "f60_2ndgenBE_residue_dem.cs3")
 
   # 62 Material
-  calcOutput("DemMaterial", years = magYearsPast, round = 4,
+  calcOutput("DemMaterial", years = magYearsPastDemand, round = 4,
              outputStatistics = stats, file = "f62_dem_material.cs3")
   calcOutput("BioplasticToBiomass", aggregate = FALSE, round = 4,
              outputStatistics = stats, file = "f62_bioplastic2biomass.csv")
